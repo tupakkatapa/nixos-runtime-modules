@@ -1,6 +1,8 @@
 
 # NixOS Runtime Modules
 
+> Designed, reviewed and maintained by me. Most of the code was written by AI.
+
 A modular system for dynamically enabling and disabling NixOS configurations at runtime with a simple CLI. This approach keeps your base system configuration small while allowing you to add heavier components on demand.
 
 ## Why Use Runtime Modules?
