@@ -123,6 +123,13 @@
             ];
             shellHook = config.pre-commit.installationScript;
           };
+
+          packages = {
+            moduleManagerRust = pkgs.callPackage ./package.nix {
+              inherit (pkgs) rustPlatform nix;
+            };
+            default = config.packages.moduleManagerRust;
+          };
         };
 
       flake =
