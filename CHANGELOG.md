@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Update flake inputs and Cargo dependencies
+
 ### Fixed
 - Rebuilds always use the current `flakeUrl`; a dirty `git+file` base no longer builds from a stale `flake.lock` pin
 
