@@ -88,11 +88,6 @@ let
       allModules;
   });
 
-  # Build the Rust program
-  moduleManagerRust = pkgs.callPackage ../package.nix {
-    inherit (pkgs) rustPlatform nix;
-  };
-
   # Create a static flake file that dynamically resolves enabled modules
   staticFlakeFile = pkgs.writeTextFile {
     name = "runtime-modules-flake";
@@ -139,6 +134,13 @@ in
     flakeUrl = lib.mkOption {
       type = lib.types.str;
       description = "Base flake reference to extend from";
+    };
+
+    package = lib.mkOption {
+      type = lib.types.package;
+      default = pkgs.callPackage ../package.nix { };
+      defaultText = lib.literalMD "the `runtime-modules` package from this flake";
+      description = "The runtime-modules package to use";
     };
 
     builtinModules.enable = lib.mkEnableOption "Enable built-in module library";
@@ -203,9 +205,7 @@ in
   config = lib.mkIf cfg.enable {
     services.runtimeModules._allModules = allModules;
 
-    environment.systemPackages = [
-      moduleManagerRust
-    ];
+    environment.systemPackages = [ cfg.package ];
 
     # Validate all modules
     assertions = [

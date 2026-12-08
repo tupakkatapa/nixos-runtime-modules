@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `services.runtimeModules.package` option to override the installed CLI package
+
 ### Changed
 - Update flake inputs and Cargo dependencies
 

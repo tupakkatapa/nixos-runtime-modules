@@ -34,6 +34,7 @@ Add this repository as a Nix flake input, then enable the module in your NixOS c
 
 - `enable`: Enable the runtime modules system.
 - `flakeUrl`: Base flake reference to extend from (`path:`, `github:`, etc).
+- `package`: The `runtime-modules` package to install. Defaults to the package built from this flake. To override it, start from the flake output, not from the option itself: `inputs.<this-flake>.packages.${system}.default.override { ... }`.
 - `builtinModules.enable`: Enable upstream modules (prefixed `rt.`, auto-discovered from `rt-modules/`).
 
 ### Module Definition
