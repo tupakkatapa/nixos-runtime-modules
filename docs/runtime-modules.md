@@ -79,7 +79,7 @@ Commands that modify system state require root privileges. The CLI will automati
 
 ### Commands
 
-- `enable <modules...>`: Updates state, runs `nix flake update`, then `nixos-rebuild test`. Skips the rebuild when the running system already has exactly the requested modules; use `--force` to rebuild anyway. Runs `postEnable` hooks after successful rebuild.
+- `enable <modules...>`: Updates state, then runs `nixos-rebuild test` on the current `flakeUrl`. Skips the rebuild when the running system already has exactly the requested modules; use `--force` to rebuild anyway. Runs `postEnable` hooks after successful rebuild.
 - `disable <modules...>`: Same rebuild flow as `enable`. Runs `postDisable` hooks after success.
 - `reset`: Disables all modules, reverts to base system. Skips the rebuild when the running system already has no modules unless `--force`.
 - `status <modules...>`: Prints `enabled`, `disabled`, or `uncertain` per module. Exits non-zero if any module is not fully enabled — useful for scripting.

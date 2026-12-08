@@ -101,12 +101,11 @@ let
       {
         description = "Runtime modules configuration";
 
-        # Inherit nixpkgs from base flake
-        inputs.base.url = "${cfg.flakeUrl}";
-        inputs.nixpkgs.follows = "base/nixpkgs";
-
-        outputs = { self, nixpkgs, base }:
+        outputs = _:
           let
+            # Evaluate the current flakeUrl on every rebuild, including uncommitted changes in a local checkout
+            base = builtins.getFlake "${cfg.flakeUrl}";
+
             # Read enabled modules from state file
             stateFile = ${dataDir}/state.json;
             state = builtins.fromJSON (builtins.readFile stateFile);
