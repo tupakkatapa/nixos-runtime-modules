@@ -34,6 +34,7 @@ Add this repository as a Nix flake input, then enable the module in your NixOS c
 
 - `enable`: Enable the runtime modules system.
 - `flakeUrl`: Base flake reference to extend from (`path:`, `github:`, etc).
+- `package`: The `runtime-modules` package to install. Defaults to the package built from this flake. To override it, start from the flake output, not from the option itself: `inputs.<this-flake>.packages.${system}.default.override { ... }`.
 - `builtinModules.enable`: Enable upstream modules (prefixed `rt.`, auto-discovered from `rt-modules/`).
 
 ### Module Definition
@@ -79,7 +80,7 @@ Commands that modify system state require root privileges. The CLI will automati
 
 ### Commands
 
-- `enable <modules...>`: Updates state, runs `nix flake update`, then `nixos-rebuild test`. Skips the rebuild when the running system already has exactly the requested modules; use `--force` to rebuild anyway. Runs `postEnable` hooks after successful rebuild.
+- `enable <modules...>`: Updates state, then runs `nixos-rebuild test` on the current `flakeUrl`. Skips the rebuild when the running system already has exactly the requested modules; use `--force` to rebuild anyway. Runs `postEnable` hooks after successful rebuild.
 - `disable <modules...>`: Same rebuild flow as `enable`. Runs `postDisable` hooks after success.
 - `reset`: Disables all modules, reverts to base system. Skips the rebuild when the running system already has no modules unless `--force`.
 - `status <modules...>`: Prints `enabled`, `disabled`, or `uncertain` per module. Exits non-zero if any module is not fully enabled — useful for scripting.

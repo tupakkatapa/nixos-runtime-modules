@@ -53,23 +53,12 @@ pub fn apply_configuration() -> Result<()> {
         format!("failed to change to system modules directory: {SYSTEM_MODULES_DIR}")
     })?;
 
-    // Update flake before rebuild
-    println!("updating flake...");
-    let update_status = Command::new("nix")
-        .args(["flake", "update", "--accept-flake-config", "--impure"])
-        .status()
-        .context("failed to run nix flake update")?;
-
-    if !update_status.success() {
-        eprintln!("warning: flake update returned non-zero status");
-        // We continue despite warnings from flake update
-    }
-
     // Run nixos-rebuild
     let rebuild_args = [
         "test",
         "--accept-flake-config",
         "--impure",
+        "--refresh",
         "--flake",
         ".#runtime",
     ];
